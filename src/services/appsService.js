@@ -34,6 +34,11 @@ function parseScreenshots(value) {
     .filter(Boolean);
 }
 
+/** Acepta el hash con o sin separadores y lo guarda en hexadecimal minúscula. */
+function normalizeSha256(value) {
+  return cleanText(value).replace(/[\s:.-]/g, '').toLowerCase();
+}
+
 export function buildAppPayload(formData, mode = 'create') {
   const categoryKey = cleanText(formData.categoryKey) || 'otros';
   const payload = {
@@ -42,6 +47,7 @@ export function buildAppPayload(formData, mode = 'create') {
     categoryKey,
     category: getCategoryLabel(categoryKey),
     shortDescription: cleanText(formData.shortDescription),
+    seoDescription: cleanText(formData.seoDescription),
     fullDescription: cleanText(formData.fullDescription),
     iconUrl: cleanText(formData.iconUrl),
     bannerUrl: cleanText(formData.bannerUrl),
@@ -54,6 +60,7 @@ export function buildAppPayload(formData, mode = 'create') {
     accountDeletionUrl: cleanText(formData.accountDeletionUrl),
     securityReportUrl: cleanText(formData.securityReportUrl),
     packageName: cleanText(formData.packageName),
+    sha256: normalizeSha256(formData.sha256),
     appSize: cleanText(formData.appSize),
     operatingSystem: cleanText(formData.operatingSystem) || 'Android',
     minAndroidVersion: cleanText(formData.minAndroidVersion),
@@ -94,6 +101,12 @@ export function validateAppPayload(payload) {
   if (!payload.slug) errors.slug = 'El identificador público es obligatorio.';
   else if (!isValidCatalogSlug(payload.slug)) errors.slug = 'Usa letras minúsculas, números y guiones (máximo 80 caracteres).';
   if (!payload.shortDescription) errors.shortDescription = 'La descripción corta es obligatoria.';
+  if (payload.seoDescription && payload.seoDescription.length > 160) {
+    errors.seoDescription = 'La descripción SEO no debe superar los 160 caracteres.';
+  }
+  if (payload.sha256 && !/^[a-f0-9]{64}$/.test(payload.sha256)) {
+    errors.sha256 = 'El SHA-256 debe tener 64 caracteres hexadecimales.';
+  }
   if (!payload.fullDescription) errors.fullDescription = 'La descripción completa es obligatoria.';
   if (!payload.iconUrl) errors.iconUrl = 'El icono por URL es obligatorio.';
   // Los enlaces de distribución son opcionales hasta que la app esté disponible.

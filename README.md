@@ -107,6 +107,7 @@ Campos principales:
   category: "Libros y referencias",
   categoryKey: "libros-referencias",
   shortDescription: "Biblia completa con lectura, favoritos y temas bíblicos.",
+  seoDescription: "Biblia Universal para Android: lectura, favoritos y planes.",
   fullDescription: "Descripción completa de la app...",
   iconUrl: "https://raw.githubusercontent.com/.../icon.png",
   bannerUrl: "https://raw.githubusercontent.com/.../banner.png",
@@ -115,12 +116,20 @@ Campos principales:
     "https://raw.githubusercontent.com/.../screenshot-2.png"
   ],
   playStoreUrl: "https://play.google.com/store/apps/details?id=com...",
-  privacyPolicyUrl: "https://...",
+  apkUrl: "https://github.com/.../releases/download/.../app.apk",
+  privacyPolicyUrl: "https://.../politica-de-privacidad/",
+  termsUrl: "https://.../terminos-de-servicio/",
+  legalNoticeUrl: "https://.../aviso-legal/",
+  accountDeletionUrl: "https://.../eliminacion-cuenta-y-datos/",
+  securityReportUrl: "https://.../seguridad",
   packageName: "com.appsmarttechnology.app",
+  sha256: "64 caracteres hexadecimales del APK (opcional)",
   appSize: "25 MB",
   operatingSystem: "Android",
   minAndroidVersion: "Android 7.0 o superior",
   currentVersion: "1.0.0",
+  containsAds: "No",
+  inAppPurchases: "No",
   developer: "AppsMart Technology",
   status: "published",
   likesCount: 0,
@@ -131,6 +140,10 @@ Campos principales:
   commentsCount: 0
 }
 ```
+
+Los enlaces legales son opcionales, pero la tienda pública los muestra en la ficha
+cuando existen. Si dejas `accountDeletionUrl` vacío, la ficha oculta ese botón
+(por ejemplo, en apps que no crean cuentas).
 
 ## Nota importante sobre comentarios
 

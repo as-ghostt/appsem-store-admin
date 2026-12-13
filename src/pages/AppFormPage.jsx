@@ -14,10 +14,10 @@ import { handleUnsavedDialogKey } from '../utils/unsavedDialogKeyboard.js';
 import PreviewMedia from '../components/PreviewMedia';
 
 const initialForm = {
-  title: '', slug: '', categoryKey: 'educacion', shortDescription: '', fullDescription: '',
+  title: '', slug: '', categoryKey: 'educacion', shortDescription: '', seoDescription: '', fullDescription: '',
   iconUrl: '', bannerUrl: '', screenshots: '', playStoreUrl: '', apkUrl: '', privacyPolicyUrl: '',
   termsUrl: '', legalNoticeUrl: '', accountDeletionUrl: '', securityReportUrl: '',
-  packageName: '', appSize: '', operatingSystem: 'Android', minAndroidVersion: '',
+  packageName: '', sha256: '', appSize: '', operatingSystem: 'Android', minAndroidVersion: '',
   currentVersion: '', lastUpdate: '', languages: '', offlineUse: 'No', containsAds: 'No',
   inAppPurchases: 'No', ageRating: '', price: 'Gratis', developer: DEFAULT_DEVELOPER,
   featured: false, status: 'draft',
@@ -51,13 +51,15 @@ export default function AppFormPage({ mode }) {
         setOriginalApp(app);
         const loadedForm = {
           title: app.title || '', slug: app.slug || '', categoryKey: app.categoryKey || 'otros',
-          shortDescription: app.shortDescription || '', fullDescription: app.fullDescription || '',
+          shortDescription: app.shortDescription || '', seoDescription: app.seoDescription || '',
+          fullDescription: app.fullDescription || '',
           iconUrl: app.iconUrl || '', bannerUrl: app.bannerUrl || '',
           screenshots: Array.isArray(app.screenshots) ? app.screenshots.join('\n') : '',
           playStoreUrl: app.playStoreUrl || '', apkUrl: app.apkUrl || app.downloadUrl || '',
           privacyPolicyUrl: app.privacyPolicyUrl || '', termsUrl: app.termsUrl || '',
           legalNoticeUrl: app.legalNoticeUrl || '', accountDeletionUrl: app.accountDeletionUrl || '',
           securityReportUrl: app.securityReportUrl || '', packageName: app.packageName || '',
+          sha256: app.sha256 || '',
           appSize: app.appSize || '', operatingSystem: app.operatingSystem || 'Android',
           minAndroidVersion: app.minAndroidVersion || '', currentVersion: app.currentVersion || '',
           lastUpdate: app.lastUpdate || '', languages: app.languages || '',
@@ -249,6 +251,7 @@ export default function AppFormPage({ mode }) {
           </div>
           <Field label="App destacada" hint="Actívalo para mostrarla en la sección principal de destacadas."><select value={form.featured ? 'yes' : 'no'} onChange={(e) => handleChange('featured', e.target.value === 'yes')}><option value="no">No</option><option value="yes">Sí</option></select></Field>
           <Field label="Descripción corta" error={errors.shortDescription} required><textarea rows="3" value={form.shortDescription} onChange={(e) => handleChange('shortDescription', e.target.value)} placeholder="Resumen corto para la tarjeta y el SEO de la app." /></Field>
+          <Field label="Descripción para buscadores (SEO)" hint="Opcional. Se usa en Google y al compartir el enlace; si está vacía se usa la descripción corta."><input maxLength={160} value={form.seoDescription} onChange={(e) => handleChange('seoDescription', e.target.value)} placeholder="Máximo 160 caracteres" /></Field>
           <Field label="Descripción completa" error={errors.fullDescription} required><textarea rows="9" value={form.fullDescription} onChange={(e) => handleChange('fullDescription', e.target.value)} placeholder="Descripción completa que aparecerá en la página detallada." /></Field>
         </section>
 
@@ -305,6 +308,7 @@ export default function AppFormPage({ mode }) {
         <div className="section-title"><Save size={19} /><h3>Datos técnicos</h3></div>
         <div className="fields-grid two">
           <Field label="Package name"><input value={form.packageName} onChange={(e) => handleChange('packageName', e.target.value)} placeholder="com.appsmarttechnology.app" /></Field>
+          <Field label="SHA-256 del APK" error={errors.sha256} hint="Opcional. 64 caracteres hexadecimales; se publica en la ficha para verificar la descarga."><input value={form.sha256} onChange={(e) => handleChange('sha256', e.target.value)} placeholder="a1b2c3..." /></Field>
           <Field label="Tamaño"><input value={form.appSize} onChange={(e) => handleChange('appSize', e.target.value)} placeholder="25 MB" /></Field>
           <Field label="Sistema operativo"><input value={form.operatingSystem} onChange={(e) => handleChange('operatingSystem', e.target.value)} /></Field>
           <Field label="Android requerido"><input value={form.minAndroidVersion} onChange={(e) => handleChange('minAndroidVersion', e.target.value)} /></Field>
